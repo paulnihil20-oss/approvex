@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApproveX - Modern College Approval Workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Background Decorative Glowing Circles -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">A</div>
+        <span class="brand-name">ApproveX</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <li class="nav-item active" data-view="dashboard">
+          <button><i class="fa-solid fa-chart-pie"></i>Dashboard</button>
+        </li>
+        <li class="nav-item" data-view="new-request-nav">
+          <button id="nav-btn-new-req"><i class="fa-solid fa-plus-circle"></i>New Request</button>
+        </li>
+        <li class="nav-item" data-view="all-requests">
+          <button><i class="fa-solid fa-list-check"></i>My Activity</button>
+        </li>
+        <li class="nav-item" data-view="calendar">
+          <button><i class="fa-solid fa-calendar-days"></i>Calendar</button>
+        </li>
+        <li class="nav-item" data-view="analytics">
+          <button><i class="fa-solid fa-chart-line"></i>Analytics</button>
+        </li>
+        <li class="nav-item" data-view="settings">
+          <button><i class="fa-solid fa-sliders"></i>Settings</button>
+        </li>
+      </nav>
+
+      <!-- User Widget in Sidebar -->
+      <div class="user-profile-widget" id="user-profile-widget">
+        <div class="user-avatar" id="widget-avatar">S</div>
+        <div class="user-info">
+          <span class="user-name" id="widget-username">Siddharth Sharma</span>
+          <span class="user-role-badge" id="widget-role">Student</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-workspace">
+      
+      <!-- TOPBAR HEADER -->
+      <header class="topbar">
+        <div class="page-title-container">
+          <h1 class="page-title" id="page-display-title">Dashboard</h1>
+          <span class="page-subtitle" id="page-display-subtitle">Welcome to your college activities dashboard</span>
+        </div>
+        
+        <div class="topbar-actions">
+          <!-- Role Selector -->
+          <div class="role-switcher-container">
+            <span class="role-switcher-label">View As:</span>
+            <div class="role-select-wrapper">
+              <select id="role-selector" class="role-select">
+                <option value="student">Student (Siddharth)</option>
+                <option value="advisor">Faculty Advisor (Dr. Anand)</option>
+                <option value="hod">HoD (Dr. Radhakrishnan)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Notification Bell -->
+          <div class="notif-wrapper">
+            <button class="theme-toggle-btn" id="notif-bell-btn" aria-label="Toggle notifications menu">
+              <i class="fa-solid fa-bell"></i>
+              <span class="notif-badge" id="notif-badge-count">2</span>
+            </button>
+            
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <span>Notifications</span>
+                <button id="btn-mark-notif-read">Mark all read</button>
+              </div>
+              <div class="notif-dropdown-list" id="notif-dropdown-list">
+                <!-- Populated via Javascript -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle light/dark theme">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTENT BODY -->
+      <section class="content-body" id="main-content-scroll">
+
+        <!-- ================= DASHBOARD VIEW ================= -->
+        <div class="view-pane active-view" id="view-dashboard">
+          
+          <!-- KPI Cards Grid -->
+          <div class="metrics-grid" id="dashboard-metrics-grid">
+            <!-- Populated via Javascript -->
+          </div>
+
+          <!-- Dashboard Two-Column Grid -->
+          <div class="dashboard-grid">
+            
+            <!-- Left Side: Activity Logs Board -->
+            <div class="board-section">
+              <div class="section-header">
+                <h2 class="section-title"><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary);"></i>Recent Activity</h2>
+                <div class="section-actions">
+                  <button class="btn-primary" id="btn-create-request-dash">
+                    <i class="fa-solid fa-plus"></i>New Request
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Search / Filter Bar -->
+              <div class="filters-bar">
+                <div class="search-input-wrapper">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input type="text" id="dashboard-search" class="search-input" placeholder="Search requests by title or ID...">
+                </div>
+                <div class="filter-select-wrapper">
+                  <select id="dashboard-filter-category" class="filter-select">
+                    <option value="all">All Categories</option>
+                    <option value="leave">Leaves & OD</option>
+                    <option value="event">Venue & Club Events</option>
+                    <option value="lab">Lab & Facilities</option>
+                    <option value="cert">Certificates</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Requests List Container -->
+              <div class="requests-list" id="dashboard-requests-list">
+                <!-- Populated via Javascript -->
+              </div>
+            </div>
+
+            <!-- Right Side: Side Panel (Context Sensitive: Pending Approvals / Guidelines) -->
+            <div class="side-panel">
+              <div class="board-section" style="padding: 24px; min-height: 400px;">
+                <div class="section-header" style="margin-bottom: 8px;">
+                  <h2 class="section-title" id="side-panel-title">
+                    <i class="fa-solid fa-bell" style="color: var(--warning);"></i>Actions Queue
+                  </h2>
+                </div>
+                <p class="page-subtitle" id="side-panel-desc" style="margin-bottom: 16px;">Items awaiting your immediate sign-off</p>
+                
+                <div class="pending-approvals-sidebar" id="side-panel-queue-list">
+                  <!-- Populated via Javascript -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================= MY ACTIVITY / ALL REQUESTS VIEW ================= -->
+        <div class="view-pane" id="view-all-requests">
+          <div class="board-section">
+            <div class="section-header">
+              <h2 class="section-title"><i class="fa-solid fa-list-check" style="color: var(--primary);"></i>Activity Log & Archives</h2>
+              <div class="section-actions" style="display: flex; gap: 12px;">
+                <button class="btn-secondary" id="btn-export-archive"><i class="fa-solid fa-file-excel"></i> Export CSV</button>
+                <button class="btn-primary" id="btn-create-request-activity"><i class="fa-solid fa-plus"></i>Create Request</button>
+              </div>
+            </div>
+
+            <!-- Enhanced Filter Bar -->
+            <div class="filters-bar">
+              <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="archive-search" class="search-input" placeholder="Search by details, reason, title or ID...">
+              </div>
+              <div class="filter-select-wrapper">
+                <select id="archive-filter-category" class="filter-select">
+                  <option value="all">All Categories</option>
+                  <option value="leave">Leaves & OD</option>
+                  <option value="event">Venue & Club Events</option>
+                  <option value="lab">Lab & Facilities</option>
+                  <option value="cert">Certificates</option>
+                </select>
+              </div>
+              <div class="filter-select-wrapper">
+                <select id="archive-filter-status" class="filter-select">
+                  <option value="all">All Statuses</option>
+                  <option value="pending">Pending Review</option>
+                  <option value="under-review">Under Review</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- List -->
+            <div class="requests-list" id="archive-requests-list" style="max-height: 600px;">
+              <!-- Populated via Javascript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= CALENDAR VIEW ================= -->
+        <div class="view-pane" id="view-calendar">
+          <div class="dashboard-grid" style="grid-template-columns: 3fr 2fr;">
+            <!-- Calendar Card -->
+            <div class="board-section">
+              <div class="section-header">
+                <h2 class="section-title"><i class="fa-solid fa-calendar-days" style="color: var(--primary);"></i>Activity Calendar</h2>
+                <div class="calendar-nav-controls" style="display:flex; align-items:center; gap:16px;">
+                  <button class="btn-secondary" id="btn-prev-month" style="padding: 8px 14px;"><i class="fa-solid fa-chevron-left"></i></button>
+                  <span id="calendar-month-year-label" style="font-weight: 700; font-family: var(--font-heading); font-size:1.15rem; min-width:140px; text-align:center;">June 2026</span>
+                  <button class="btn-secondary" id="btn-next-month" style="padding: 8px 14px;"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+              </div>
+              
+              <!-- Calendar Calendar Grid -->
+              <div class="calendar-grid-container" id="calendar-grid-container">
+                <!-- Populated via Javascript -->
+              </div>
+            </div>
+
+            <!-- Calendar Sidebar: Active events for selected date -->
+            <div class="board-section" style="padding: 24px;">
+              <div class="section-header" style="margin-bottom: 8px;">
+                <h2 class="section-title"><i class="fa-solid fa-clipboard-list" style="color: var(--warning);"></i>Events on Selected Day</h2>
+              </div>
+              <p class="page-subtitle" id="calendar-selected-date-label">June 04, 2026</p>
+              
+              <div class="calendar-agenda-list" id="calendar-agenda-list" style="margin-top:16px; display:flex; flex-direction:column; gap:14px; max-height:480px; overflow-y:auto;">
+                <!-- Populated via Javascript -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= ANALYTICS VIEW ================= -->
+        <div class="view-pane" id="view-analytics">
+          <div class="section-header" style="margin-bottom: -10px;">
+            <h2 class="section-title"><i class="fa-solid fa-chart-line" style="color: var(--primary);"></i>Activity Performance Analytics</h2>
+            <button class="btn-secondary" id="btn-export-analytics"><i class="fa-solid fa-print"></i> Print Report</button>
+          </div>
+          
+          <div class="metrics-grid" id="analytics-metrics-grid">
+            <!-- Populated dynamically -->
+          </div>
+          
+          <div class="analytics-grid">
+            <!-- Line/Area Chart for leave volume -->
+            <div class="chart-card">
+              <div class="section-header">
+                <h3 class="section-title"><i class="fa-solid fa-chart-area" style="color: var(--primary);"></i>Permission Trends</h3>
+                <span class="page-subtitle">Monthly request volume overview</span>
+              </div>
+              <div class="chart-container" id="trend-chart-container">
+                <div class="chart-tooltip" id="trend-tooltip"></div>
+                <!-- SVG Line Chart will be generated dynamically -->
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <span class="legend-color" style="background: var(--primary);"></span>
+                  <span>Leaves & OD</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-color" style="background: var(--info);"></span>
+                  <span>Events & Labs</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pie/Donut Chart for Categories -->
+            <div class="chart-card">
+              <div class="section-header">
+                <h3 class="section-title"><i class="fa-solid fa-chart-pie" style="color: var(--info);"></i>Category Distribution</h3>
+                <span class="page-subtitle">Share of different activity requests</span>
+              </div>
+              <div class="chart-container" id="distribution-chart-container">
+                <div class="chart-tooltip" id="dist-tooltip"></div>
+                <!-- SVG Pie Chart will be generated dynamically -->
+              </div>
+              <div class="chart-legend" id="dist-chart-legend">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= SETTINGS VIEW ================= -->
+        <div class="view-pane" id="view-settings">
+          <div class="board-section">
+            <div class="section-header">
+              <h2 class="section-title"><i class="fa-solid fa-sliders" style="color: var(--primary);"></i>Profile & System Configurations</h2>
+              <span class="page-subtitle">Configure application settings and user profiles</span>
+            </div>
+
+            <form id="settings-form" style="display:flex; flex-direction:column; gap:28px;">
+              <!-- Student Settings Card -->
+              <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); border-radius:var(--border-radius-md); padding:24px;">
+                <h3 style="font-family:var(--font-heading); font-size:1.05rem; margin-bottom:18px; color:var(--primary); display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-graduation-cap"></i> Student Profile Settings
+                </h3>
+                <div class="form-group-grid" style="margin-bottom:0;">
+                  <div>
+                    <label class="form-control-label" for="settings-student-name">Student Full Name</label>
+                    <input type="text" id="settings-student-name" class="form-input" value="Siddharth Sharma">
+                  </div>
+                  <div>
+                    <label class="form-control-label" for="settings-student-roll">Student Roll Number</label>
+                    <input type="text" id="settings-student-roll" class="form-input" value="CS-2023-42">
+                  </div>
+                  <div>
+                    <label class="form-control-label" for="settings-student-dept">Department</label>
+                    <input type="text" id="settings-student-dept" class="form-input" value="Computer Science">
+                  </div>
+                  <div>
+                    <label class="form-control-label" for="settings-student-advisor">Assigned Faculty Advisor</label>
+                    <select id="settings-student-advisor" class="form-select-native">
+                      <option value="Dr. Anand">Dr. Anand (Advisor)</option>
+                      <option value="Prof. Mehra">Prof. Mehra (Mentor)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Faculty Settings Card -->
+              <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); border-radius:var(--border-radius-md); padding:24px;">
+                <h3 style="font-family:var(--font-heading); font-size:1.05rem; margin-bottom:18px; color:var(--warning); display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-user-tie"></i> Faculty / Advisor Configurations
+                </h3>
+                <div class="form-group-grid" style="margin-bottom:0;">
+                  <div>
+                    <label class="form-control-label" for="settings-faculty-name">Faculty Name</label>
+                    <input type="text" id="settings-faculty-name" class="form-input" value="Dr. Anand" readonly>
+                  </div>
+                  <div>
+                    <label class="form-control-label" for="settings-faculty-role">Assigned Class / Batch</label>
+                    <input type="text" id="settings-faculty-role" class="form-input" value="CS Third-Year A" readonly>
+                  </div>
+                  <div>
+                    <label class="form-control-label" for="settings-faculty-email">Internal Email</label>
+                    <input type="text" id="settings-faculty-email" class="form-input" value="anand@college.edu" readonly>
+                  </div>
+                  <div>
+                    <label class="form-control-label" for="settings-faculty-auto">Auto-Forward Approved ODs to HoD</label>
+                    <select id="settings-faculty-auto" class="form-select-native">
+                      <option value="yes">Yes (Enabled)</option>
+                      <option value="no">No (Requires manual forwarding)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- System Configuration Card -->
+              <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-color); border-radius:var(--border-radius-md); padding:24px;">
+                <h3 style="font-family:var(--font-heading); font-size:1.05rem; margin-bottom:18px; color:var(--success); display:flex; align-items:center; gap:8px;">
+                  <i class="fa-solid fa-gears"></i> General System Configuration
+                </h3>
+                <div class="form-group-grid" style="margin-bottom:0;">
+                  <div>
+                    <label class="form-control-label" for="settings-sys-persistence">Local Persistence State</label>
+                    <select id="settings-sys-persistence" class="form-select-native">
+                      <option value="local">Browser Local Storage</option>
+                      <option value="session">Session (Reset on close)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-control-label" for="settings-sys-notifs">Browser Desktop Alerts</label>
+                    <select id="settings-sys-notifs" class="form-select-native">
+                      <option value="disabled">Disabled</option>
+                      <option value="enabled">Enabled (Mock Alerts)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn-primary" id="btn-save-settings"><i class="fa-solid fa-floppy-disk"></i> Save Configurations</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= WIZARD REQUEST CREATION MODAL ================= -->
+  <div class="modal-overlay" id="new-request-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title-text">Create Approval Request</h2>
+        <button class="modal-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Step 1: Category Selection Card Grid -->
+        <div id="modal-step-category">
+          <p class="form-control-label" style="font-size: 0.9rem; margin-bottom: 20px; text-align: center;">What type of activity permission do you need?</p>
+          <div class="category-picker-grid">
+            <div class="cat-picker-card selected" data-category="leave">
+              <i class="fa-solid fa-calendar-minus cat-leave"></i>
+              <span class="cat-picker-title">Leave & OD</span>
+            </div>
+            <div class="cat-picker-card" data-category="event">
+              <i class="fa-solid fa-landmark cat-event"></i>
+              <span class="cat-picker-title">Venue / Event</span>
+            </div>
+            <div class="cat-picker-card" data-category="lab">
+              <i class="fa-solid fa-flask cat-lab"></i>
+              <span class="cat-picker-title">Lab Access</span>
+            </div>
+            <div class="cat-picker-card" data-category="cert">
+              <i class="fa-solid fa-file-invoice cat-cert"></i>
+              <span class="cat-picker-title">Certificate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form for inputs -->
+        <form id="new-request-form">
+          <!-- Dynamic Input Fields (rendered via app.js) -->
+          <div id="dynamic-form-fields">
+            <!-- Dynamic fields go here -->
+          </div>
+
+          <!-- Common/Standard Form Groups -->
+          <div class="form-group-full">
+            <label class="form-control-label" for="form-reason">Reason / Description</label>
+            <textarea id="form-reason" class="form-textarea" placeholder="Explain the purpose of this request in detail..." required></textarea>
+          </div>
+
+          <div class="form-group-full">
+            <label class="form-control-label">Supporting Document (Optional)</label>
+            <div class="file-dropzone" id="file-dropzone-uploader">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <p class="file-dropzone-title">Upload proof or support document</p>
+              <p class="file-dropzone-text">PDF, JPEG, or PNG up to 10MB</p>
+              <input type="file" id="form-file-hidden" style="display: none;">
+            </div>
+            <div id="uploaded-file-indicator" style="display: none; margin-top: 10px; font-size: 0.82rem; color: var(--success); font-weight: 600;">
+              <i class="fa-solid fa-circle-check"></i> <span id="uploaded-filename">document.pdf</span> attached.
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btn-cancel-modal">Cancel</button>
+        <button class="btn-primary" id="btn-submit-request">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DETAIL DRAWERS (SLIDE OVER) ================= -->
+  <div class="details-drawer-overlay" id="details-drawer-overlay"></div>
+  
+  <div class="details-drawer" id="details-drawer">
+    <div class="drawer-header">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span class="user-role-badge" id="drawer-req-id">REQ-1002</span>
+        <h2 class="modal-title" id="drawer-title">Seminar Hall Booking</h2>
+      </div>
+      <button class="drawer-close-btn" id="btn-close-drawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="drawer-body">
+      <!-- Section 1: Details Info Grid -->
+      <div>
+        <h3 class="drawer-section-title">Request Details</h3>
+        <div class="info-grid" id="drawer-info-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Section 2: Inline Document Mock Viewer -->
+      <div id="drawer-document-viewer-container" style="display:none;">
+        <h3 class="drawer-section-title">Visual Document Preview</h3>
+        <div id="drawer-document-viewer">
+          <!-- Preview template rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Section 3: Progress Tracking Timeline -->
+      <div>
+        <h3 class="drawer-section-title">Approval Route</h3>
+        <div class="timeline" id="drawer-timeline">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Section 4: Conversation / Discussion -->
+      <div>
+        <h3 class="drawer-section-title">Queries & Conversation</h3>
+        <div class="chat-container">
+          <div class="chat-messages" id="drawer-chat-messages">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="chat-input-wrapper">
+            <input type="text" id="drawer-chat-input" class="chat-text-input" placeholder="Type a message or ask a clarification query...">
+            <button id="btn-send-chat" class="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Panel (Shown for Reviewer / Approver) -->
+    <div class="drawer-actions" id="drawer-actions-panel">
+      <div>
+        <label class="form-control-label" for="drawer-action-feedback">Reviewer Decision Comments</label>
+        <input type="text" id="drawer-action-feedback" class="action-feedback-input" placeholder="E.g., Approved based on medical certificate, or Please specify event agenda...">
+      </div>
+      <div class="drawer-btn-grid">
+        <button class="pc-btn reject" id="btn-drawer-reject" style="padding: 12px;"><i class="fa-solid fa-xmark-circle"></i> Reject</button>
+        <button class="btn-primary" id="btn-drawer-approve" style="justify-content: center; box-shadow: none;"><i class="fa-solid fa-check-circle"></i> Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
